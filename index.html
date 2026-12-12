@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8" />
+<meta name="google" content="notranslate">
 <meta name="description" content="モンスターハンターワイルズアセンダンス 全14武器種のコンボルート表＆マイルート組み立てツール by みすとGames（試作品）">
 <meta property="og:title" content="モンハンワイルズアセンダンス コンボルートツール by みすとGames">
 <meta property="og:description" content="全14武器種の派生ツリーとマイルート組み立て（試作品・推論含む）">
@@ -21,7 +22,8 @@
   }
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
     font-family:"Noto Sans JP",system-ui,sans-serif;}
-  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;}
   button{font:inherit;cursor:pointer;min-height:36px;}
   a{color:var(--teal);}
 
@@ -114,6 +116,20 @@
   .legend i{display:inline-block;width:18px;height:0;border-top:3px solid #8a8f66;
     vertical-align:middle;margin-right:4px;}
   .legend i.b{border-color:var(--boost);} .legend i.c{border-top-style:dashed;border-color:var(--check);}
+  @media (max-width:700px){
+    header{padding:10px 12px 6px;}
+    h1{font-size:19px;line-height:1.35;}
+    .lede{font-size:12px;line-height:1.55;}
+    .weapon-tabs{padding:8px 12px 0;gap:5px;}
+    .weapon-tab{padding:5px 10px;font-size:12px;min-height:32px;}
+    .tabs{padding:6px 12px 0;gap:6px;}
+    .tab{padding:8px 12px;font-size:13px;}
+    .toolbar{padding:8px 12px;gap:6px;}
+    .chip,.tool{padding:5px 10px;font-size:12px;min-height:32px;}
+    .layout{padding:0 12px 14px;}
+    .panel{padding:12px;}
+    #detail .name{font-size:18px;}
+  }
   @media (max-width:600px){ .legend{font-size:10px;gap:6px;padding:5px 8px;max-width:calc(100% - 116px);}
     .legend .loop-note{display:none;} }
 
@@ -283,6 +299,22 @@
     background:rgba(20,22,13,.88);border:1px solid var(--line);border-radius:10px;
     padding:6px 10px;font-size:11px;font-weight:800;color:var(--sub);pointer-events:none;
     max-width:calc(100% - 130px);}
+  /* ---------- 注意事項ゲート ---------- */
+  #noticeGate{position:fixed;inset:0;z-index:200;background:rgba(8,9,5,.88);
+    display:flex;align-items:center;justify-content:center;padding:16px;}
+  #noticeGate[hidden]{display:none;}
+  .notice-box{background:var(--panel);border:1px solid var(--gold);border-radius:16px;
+    max-width:640px;width:100%;max-height:88dvh;overflow:auto;padding:20px 22px;
+    box-shadow:0 18px 50px rgba(0,0,0,.6);}
+  .notice-box h2{font-family:"Noto Serif JP",serif;color:var(--gold2);margin:0 0 12px;font-size:20px;}
+  .notice-box ul{margin:0 0 14px;padding-left:20px;font-size:13.5px;line-height:1.85;color:#e6dfc6;}
+  .notice-check{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);
+    border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;
+    font-weight:700;cursor:pointer;line-height:1.6;}
+  .notice-check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--gold);}
+  #noticeOk{width:100%;margin-top:14px;padding:13px;border-radius:12px;border:1px solid var(--gold);
+    background:var(--gold);color:#211a05;font-size:15px;font-weight:900;}
+  #noticeOk:disabled{opacity:.35;cursor:not-allowed;}
 </style>
 </head>
 <body>
@@ -300,6 +332,7 @@
 <div class="tabs" role="tablist" aria-label="表示切替">
   <button class="tab" id="tabAll" role="tab" aria-selected="true">全体ルート表</button>
   <button class="tab" id="tabMy" role="tab" aria-selected="false">マイルート（オリジナル）</button>
+  <button class="tab" id="tabNotice" type="button">⚠ 注意事項（確認必須）</button>
 </div>
 
 <div id="viewAll">
@@ -474,6 +507,25 @@
     </div>
   </div>
  </div>
+</div>
+
+<div id="noticeGate" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" hidden>
+  <div class="notice-box">
+    <h2 id="noticeTitle">⚠ 注意事項（確認必須）</h2>
+    <ul>
+      <li>本ツールは<b>非公式のファンツール（試作品）</b>です。公式とは関係ありません。</li>
+      <li>モンスターハンターワイルズ：アセンダンス <b>OBT版</b>の情報で作成しています。製品版で仕様・技名・入力が変わる場合があります。</li>
+      <li><b>ガンランス以外は攻略サイト情報と本編情報からの推論を含みます。</b>推論・未確定の部分はカードの「要確認」タグと照合メモに明記していますが、実際のゲーム内仕様と異なる可能性があります。</li>
+      <li>入力は<b>PS5表記</b>です。他機種ではボタン表記が異なります。</li>
+      <li>マイルートはこのブラウザ内に自動保存されます。ブラウザのデータ削除や別端末では引き継がれないため、大事なパターンはJSON書き出しで退避してください。</li>
+      <li>本ツールの利用により生じた不利益について、開発者は責任を負いません。</li>
+    </ul>
+    <label class="notice-check">
+      <input type="checkbox" id="noticeCheck">
+      <span>上記の注意事項を確認しました。推論を含む試作品であることを理解して使います。</span>
+    </label>
+    <button id="noticeOk" type="button" disabled>確認してツールを使う</button>
+  </div>
 </div>
 
 <footer>
@@ -4869,6 +4921,32 @@ document.querySelectorAll("[data-filter]").forEach(function(chip){
     });
   });
 });
+
+/* ---------- 注意事項ゲート（確認必須） ---------- */
+var NOTICE_KEY="mhwa_notice_agreed_v1";
+var noticeGate=document.getElementById("noticeGate"),
+    noticeCheck=document.getElementById("noticeCheck"),
+    noticeOk=document.getElementById("noticeOk");
+function openNotice(){
+  noticeCheck.checked=false;
+  noticeOk.disabled=true;
+  noticeGate.hidden=false;
+  document.body.style.overflow="hidden";
+}
+function closeNotice(){
+  noticeGate.hidden=true;
+  document.body.style.overflow="";
+}
+noticeCheck.addEventListener("change",function(){ noticeOk.disabled=!noticeCheck.checked; });
+noticeOk.addEventListener("click",function(){
+  if(!noticeCheck.checked) return;
+  try{ localStorage.setItem(NOTICE_KEY,"1"); }catch(e){}
+  closeNotice();
+});
+document.getElementById("tabNotice").addEventListener("click",openNotice);
+var noticeAgreed=false;
+try{ noticeAgreed=localStorage.getItem(NOTICE_KEY)==="1"; }catch(e){}
+if(!noticeAgreed) openNotice();
 
 /* ---------- 武器タブ ---------- */
 var weaponTabsEl=document.getElementById("weaponTabs");
