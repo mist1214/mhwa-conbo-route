@@ -322,8 +322,8 @@
   <h1>モンスターハンターワイルズアセンダンス<br>コンボルートツールby<a class="chan-link" href="https://www.youtube.com/channel/UCTKAUMI3vIwCMWHQAMEygiQ" target="_blank" rel="noopener">みすとGames</a></h1>
   <p class="dev-note">開発者のチャンネルはこちら：<a href="https://www.youtube.com/channel/UCTKAUMI3vIwCMWHQAMEygiQ" target="_blank" rel="noopener">みすとGames</a></p>
   <p class="lede">モンスターハンターワイルズ：アセンダンス（OBT版）の<span id="ledeWeapon">ガンランス</span>派生ツリーです。
-  カードのドラッグは<b>初期設定ではそのカード単体だけ</b>が動きます（「派生先ごと」に切り替えると派生先も追従）。
-  何もない場所や、絞り込みで薄くなったカードの上をドラッグすると画面移動になります。拡大縮小は右下の＋／−ボタン（スマホはピンチ）、カードをタップで詳細表示。<b>カードをダブルクリック（スマホはダブルタップ）すると、そのカードと繋がるカードだけをフィット表示</b>します（詳細パネルのボタンでも可）。全体表示ボタンで解除。
+  カードの移動は<b>初期設定ではOFF</b>です（「カード移動：ON」にするとドラッグで動かせます。範囲は単体／派生先ごとを切替可能）。
+  OFFの間や何もない場所、絞り込みで薄くなったカードの上をドラッグすると画面移動になります。拡大縮小は右下の＋／−ボタン（スマホはピンチ）、カードをタップで詳細表示。<b>カードをダブルクリック（スマホはダブルタップ）すると、そのカードと繋がるカードだけをフィット表示</b>します（詳細パネルのボタンでも可）。全体表示ボタンで解除。
   入力はPS5表記。<span id="ledeNote">ゲーム内プレイガイドと説明欄の全撮影を最優先に、攻略サイト情報と照合してまとめました。</span></p>
 </header>
 
@@ -339,6 +339,7 @@
 <div class="toolbar" role="group" aria-label="絞り込みと表示操作">
   <button class="chip" data-filter="all" aria-pressed="true">すべて</button>
   <button class="chip" data-filter="hot" aria-pressed="false">新アクション・ブースト</button>
+  <button class="chip" id="dragToggle" aria-pressed="false">カード移動：OFF</button>
   <span class="tool-label">ドラッグ範囲</span>
   <button class="chip" data-drag="single" aria-pressed="true">カード単体</button>
   <button class="chip" data-drag="subtree" aria-pressed="false">派生先ごと</button>
@@ -4768,6 +4769,13 @@ function descendants(id){
   return out;
 }
 var dragMode="single";
+var cardDragEnabled=false;
+var dragToggle=document.getElementById("dragToggle");
+dragToggle.addEventListener("click",function(){
+  cardDragEnabled=!cardDragEnabled;
+  dragToggle.setAttribute("aria-pressed",cardDragEnabled?"true":"false");
+  dragToggle.textContent="カード移動："+(cardDragEnabled?"ON":"OFF");
+});
 document.querySelectorAll("[data-drag]").forEach(function(chip){
   chip.addEventListener("click",function(){
     dragMode=chip.dataset.drag;
@@ -4786,6 +4794,18 @@ viewport.addEventListener("pointerdown",function(e){
     if(drag && drag.type==="card"){
       drag.ids.forEach(function(id){ cardEls[id].classList.remove("dragging"); });
     }
+    if(drag.type==="pan" && drag.tapId &&
+       (!drag.moved || Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<16)){
+      var now2=Date.now();
+      if(lastTap.id===drag.tapId && now2-lastTap.time<650){
+        lastTap={id:null,time:0};
+        select(drag.tapId);
+        fitConnected(drag.tapId);
+      }else{
+        lastTap={id:drag.tapId,time:now2};
+        select(drag.tapId);
+      }
+    }
     drag=null;
     viewport.classList.remove("panning");
     var pts=[...pointers.values()];
@@ -4794,7 +4814,10 @@ viewport.addEventListener("pointerdown",function(e){
     return;
   }
   var card=e.target.closest(".card:not(.dim)");
-  if(card){
+  if(card && !cardDragEnabled){
+    drag={type:"pan",tapId:card.dataset.id,sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y,moved:false};
+    viewport.classList.add("panning");
+  }else if(card){
     drag={type:"card",id:card.dataset.id,sx:e.clientX,sy:e.clientY,moved:false,
           ids:(dragMode==="subtree" ? descendants(card.dataset.id) : [card.dataset.id]),
           start:{}};
