@@ -35,6 +35,12 @@
   .dev-note{margin:0 0 6px;font-size:11.5px;color:var(--sub);}
   .dev-note a{color:var(--teal);font-weight:700;}
   .lede{margin:0;color:var(--sub);font-size:13px;line-height:1.6;max-width:900px;}
+  .howto{margin-top:6px;}
+  .howto summary{cursor:pointer;color:var(--gold);font-size:13px;font-weight:700;list-style:none;display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);}
+  .howto summary::-webkit-details-marker{display:none;}
+  .howto summary::after{content:' ▸';}
+  .howto[open] summary::after{content:' ▾';}
+  .howto .lede{margin-top:8px;}
   .lede b{color:var(--ink);}
 
   .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
@@ -321,10 +327,12 @@
 <header>
   <h1>モンスターハンターワイルズアセンダンス<br>コンボルートツールby<a class="chan-link" href="https://www.youtube.com/channel/UCTKAUMI3vIwCMWHQAMEygiQ" target="_blank" rel="noopener">みすとGames</a></h1>
   <p class="dev-note">開発者のチャンネルはこちら：<a href="https://www.youtube.com/channel/UCTKAUMI3vIwCMWHQAMEygiQ" target="_blank" rel="noopener">みすとGames</a></p>
+  <details class="howto"><summary>使い方</summary>
   <p class="lede">モンスターハンターワイルズ：アセンダンス（OBT版）の<span id="ledeWeapon">ガンランス</span>派生ツリーです。
   カードの移動は<b>初期設定ではOFF</b>です（「カード移動：ON」にするとドラッグで動かせます。範囲は単体／派生先ごとを切替可能）。
   OFFの間や何もない場所、絞り込みで薄くなったカードの上をドラッグすると画面移動になります。拡大縮小は右下の＋／−ボタン（スマホはピンチ）、カードをタップで詳細表示。<b>カードをダブルクリック（スマホはダブルタップ）すると、そのカードと繋がるカードだけをフィット表示</b>します（詳細パネルのボタンでも可）。全体表示ボタンで解除。
   入力はPS5表記。<span id="ledeNote">ゲーム内プレイガイドと説明欄の全撮影を最優先に、攻略サイト情報と照合してまとめました。</span></p>
+  </details>
 </header>
 
 <div class="weapon-tabs" id="weaponTabs" role="tablist" aria-label="武器種切替"></div>
@@ -5973,7 +5981,7 @@ function buildOverall(w){
     w.id==="gunlance" ? "武器の特性（ガイド説明欄）" : "武器の特性";
   document.getElementById("ledeWeapon").textContent=w.name;
   document.getElementById("ledeNote").textContent=w.ledeNote||
-    "攻略サイト情報と本編情報を照合してまとめました。推論で補った部分は「要確認」タグと照合メモに明記しています。";
+    "ゲーム内プレイガイドで照合してまとめました。ガイド未記載の部分は「要確認」タグと照合メモに明記しています。";
   /* フォーカス対象：右列最初のセクションの最初のルート（なければ先頭ノード） */
   focusNodeId=NODES.length?NODES[0].id:null;
   for(var i=0;i<SEC_ORDER.length;i++){
