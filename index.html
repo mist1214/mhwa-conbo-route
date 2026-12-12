@@ -6259,6 +6259,18 @@ function endPointer(e){
   pointers.delete(e.pointerId);
   if(pointers.size<2) pinch=null;
   if(drag){
+    if(drag.type==="pan" && drag.tapId &&
+       (!drag.moved || Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<16)){
+      var nowP=Date.now();
+      if(lastTap.id===drag.tapId && nowP-lastTap.time<650){
+        lastTap={id:null,time:0};
+        select(drag.tapId);
+        fitConnected(drag.tapId);
+      }else{
+        lastTap={id:drag.tapId,time:nowP};
+        select(drag.tapId);
+      }
+    }
     if(drag.type==="card"){
       drag.ids.forEach(function(id){ cardEls[id].classList.remove("dragging"); });
       if(!drag.moved || Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<16){
