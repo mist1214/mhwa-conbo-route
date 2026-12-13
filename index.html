@@ -321,9 +321,18 @@
   #noticeOk{width:100%;margin-top:14px;padding:13px;border-radius:12px;border:1px solid var(--gold);
     background:var(--gold);color:#211a05;font-size:15px;font-weight:900;}
   #noticeOk:disabled{opacity:.35;cursor:not-allowed;}
+  #liveBannerLink.mist-marquee{overflow:hidden}
+  #liveBannerLink.mist-marquee .mist-marquee-track{display:inline-flex;white-space:nowrap;animation:mist-marquee-scroll 18s linear infinite}
+  #liveBannerLink.mist-marquee .mist-marquee-copy{padding-right:4em}
+  @keyframes mist-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){#liveBannerLink.mist-marquee .mist-marquee-track{animation:none}}
 </style>
 </head>
 <body>
+<div id="liveBanner" style="display:none;align-items:center;gap:8px;background:#c81e1e;color:#fff;padding:8px 12px;font-size:13px;font-weight:bold;">
+  <a id="liveBannerLink" href="#" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;flex:1;min-width:0;line-height:1.4;"></a>
+  <button id="liveBannerClose" aria-label="閉じる" style="background:rgba(255,255,255,.2);border:none;color:#fff;font-size:14px;font-weight:bold;border-radius:6px;padding:2px 9px;cursor:pointer;flex:none;">×</button>
+</div>
 <header>
   <h1>モンスターハンターワイルズアセンダンス<br>コンボルートツールby<a class="chan-link" href="https://www.youtube.com/channel/UCTKAUMI3vIwCMWHQAMEygiQ" target="_blank" rel="noopener">みすとGames</a></h1>
   <p class="dev-note">開発者のチャンネルはこちら：<a href="https://www.youtube.com/channel/UCTKAUMI3vIwCMWHQAMEygiQ" target="_blank" rel="noopener">みすとGames</a></p>
@@ -1100,7 +1109,7 @@ WEAPONS_DATA.push({
   "溜め斬り（4段階溜め）": "溜め斬り（ブースト）"
  },
  "sample": {
-  "name": "最大火力：真・溜め斬り【破斬】連携",
+  "name": "高火力：真・溜め斬り【破斬】連携",
   "titles": [
    "縦斬り",
    "溜め",
@@ -1162,7 +1171,7 @@ WEAPONS_DATA.push({
    ]
   },
   {
-   "name": "最大火力：真・溜め斬り【破斬】連携",
+   "name": "高火力：真・溜め斬り【破斬】連携",
    "titles": [
     "縦斬り",
     "溜め",
@@ -1664,7 +1673,7 @@ WEAPONS_DATA.push({
   "居合抜刀気刃斬り（強化）": "居合抜刀気刃斬り"
  },
  "sample": {
-  "name": "最大火力：無双連斬連携",
+  "name": "高火力：無双連斬連携",
   "titles": [
    "気刃斬りⅠ",
    "気刃斬りⅡ",
@@ -1721,7 +1730,7 @@ WEAPONS_DATA.push({
    ]
   },
   {
-   "name": "最大火力：無双連斬連携",
+   "name": "高火力：無双連斬連携",
    "titles": [
     "気刃斬りⅠ",
     "気刃斬りⅡ",
@@ -2347,7 +2356,7 @@ WEAPONS_DATA.push({
   "ブーストパンプ": "ブーストバンプ"
  },
  "sample": {
-  "name": "最大火力：旋風重ね斬り落とし連携",
+  "name": "高火力：旋風重ね斬り落とし連携",
   "titles": [
    "水平斬り",
    "斬り返し",
@@ -2409,7 +2418,7 @@ WEAPONS_DATA.push({
    ]
   },
   {
-   "name": "最大火力：旋風重ね斬り落とし連携",
+   "name": "高火力：旋風重ね斬り落とし連携",
    "titles": [
     "水平斬り",
     "斬り返し",
@@ -2836,7 +2845,7 @@ WEAPONS_DATA.push({
   "鬼人見躱し状態": "鬼人身躱し状態"
  },
  "sample": {
-  "name": "最大火力：乱舞Ⅲ【裂刻】連携",
+  "name": "高火力：乱舞Ⅲ【裂刻】連携",
   "titles": [
    "ブースト相殺螺旋刃",
    "乱舞Ⅱ【裂刻】",
@@ -2878,7 +2887,7 @@ WEAPONS_DATA.push({
    ]
   },
   {
-   "name": "最大火力：乱舞Ⅲ【裂刻】連携",
+   "name": "高火力：乱舞Ⅲ【裂刻】連携",
    "titles": [
     "ブースト相殺螺旋刃",
     "乱舞Ⅱ【裂刻】",
@@ -2897,7 +2906,6 @@ WEAPONS_DATA.push({
   }
  ]
 });
-
 WEAPONS_DATA.push({
  "id": "hammer",
  "name": "ハンマー",
@@ -3256,7 +3264,7 @@ WEAPONS_DATA.push({
   "ブースト飛槌撃": "ブースト飛槌撃"
  },
  "sample": {
-  "name": "最大火力：追撃叩きつけ【巨砕】連携",
+  "name": "高火力：追撃叩きつけ【巨砕】連携",
   "titles": [
    "叩きつけ1発目",
    "叩きつけ（連続）",
@@ -3303,7 +3311,7 @@ WEAPONS_DATA.push({
    ]
   },
   {
-   "name": "最大火力：追撃叩きつけ【巨砕】連携",
+   "name": "高火力：追撃叩きつけ【巨砕】連携",
    "titles": [
     "叩きつけ1発目",
     "叩きつけ（連続）",
@@ -3625,7 +3633,7 @@ WEAPONS_DATA.push({
  "inputLabel": {},
  "canon": {},
  "sample": {
-  "name": "最大火力：追撃回転叩きつけ連携",
+  "name": "高火力：追撃回転叩きつけ連携",
   "titles": [
    "左ぶん回し",
    "柄攻撃",
@@ -3687,7 +3695,7 @@ WEAPONS_DATA.push({
    ]
   },
   {
-   "name": "最大火力：追撃回転叩きつけ連携",
+   "name": "高火力：追撃回転叩きつけ連携",
    "titles": [
     "左ぶん回し",
     "柄攻撃",
@@ -4111,7 +4119,7 @@ WEAPONS_DATA.push({
   "五段突き": "乱れ突き"
  },
  "sample": {
-  "name": "最大火力：カウンター渾身突き連携",
+  "name": "高火力：カウンター渾身突き連携",
   "titles": [
    "溜めカウンター",
    "ブースト状態",
@@ -4153,7 +4161,7 @@ WEAPONS_DATA.push({
    ]
   },
   {
-   "name": "最大火力：カウンター渾身突き連携",
+   "name": "高火力：カウンター渾身突き連携",
    "titles": [
     "溜めカウンター",
     "ブースト状態",
@@ -4172,7 +4180,6 @@ WEAPONS_DATA.push({
   }
  ]
 });
-
 WEAPONS_DATA.push({
  "id": "switchaxe",
  "name": "スラッシュアックス",
@@ -4638,7 +4645,7 @@ WEAPONS_DATA.push({
   "ブースト覚醒斬り": "剣：ブースト覚醒斬り"
  },
  "sample": {
-  "name": "最大火力：フルリリーススラッシュ連携",
+  "name": "高火力：フルリリーススラッシュ連携",
   "titles": [
    "剣：ブースト覚醒斬り",
    "フルリリーススラッシュ"
@@ -4670,7 +4677,7 @@ WEAPONS_DATA.push({
    ]
   },
   {
-   "name": "最大火力：フルリリーススラッシュ連携",
+   "name": "高火力：フルリリーススラッシュ連携",
    "titles": [
     "剣：ブースト覚醒斬り",
     "フルリリーススラッシュ"
@@ -5049,7 +5056,7 @@ WEAPONS_DATA.push({
  "inputLabel": {},
  "canon": {},
  "sample": {
-  "name": "最大火力：フルリリースチャージ連携",
+  "name": "高火力：フルリリースチャージ連携",
   "titles": [
    "剣：ブースト剣撃装填／斧：ブースト斧撃装填",
    "ブースト状態",
@@ -5091,7 +5098,7 @@ WEAPONS_DATA.push({
    ]
   },
   {
-   "name": "最大火力：フルリリースチャージ連携",
+   "name": "高火力：フルリリースチャージ連携",
    "titles": [
     "剣：ブースト剣撃装填／斧：ブースト斧撃装填",
     "ブースト状態",
@@ -5523,7 +5530,7 @@ WEAPONS_DATA.push({
  "inputLabel": {},
  "canon": {},
  "sample": {
-  "name": "最大火力：飛円斬り（ブースト）連携",
+  "name": "高火力：飛円斬り（ブースト）連携",
   "titles": [
    "急襲斬り",
    "飛円斬り",
@@ -5565,7 +5572,7 @@ WEAPONS_DATA.push({
    ]
   },
   {
-   "name": "最大火力：飛円斬り（ブースト）連携",
+   "name": "高火力：飛円斬り（ブースト）連携",
    "titles": [
     "急襲斬り",
     "飛円斬り",
@@ -5589,7 +5596,6 @@ WEAPONS_DATA.push({
   }
  ]
 });
-
 WEAPONS_DATA.push({
  "id": "lightbowgun",
  "name": "ライトボウガン",
@@ -5863,7 +5869,7 @@ WEAPONS_DATA.push({
   "ブーストトリガーダッシュ": "ブーストトリガーダッシュ"
  },
  "sample": {
-  "name": "最大火力：トリックショット連携",
+  "name": "高火力：トリックショット連携",
   "titles": [
    "発射",
    "チェイスショット",
@@ -5910,7 +5916,7 @@ WEAPONS_DATA.push({
    ]
   },
   {
-   "name": "最大火力：トリックショット連携",
+   "name": "高火力：トリックショット連携",
    "titles": [
     "発射",
     "チェイスショット",
@@ -6161,7 +6167,7 @@ WEAPONS_DATA.push({
  "inputLabel": {},
  "canon": {},
  "sample": {
-  "name": "最大火力：ブースト高圧縮砲連携",
+  "name": "高火力：ブースト高圧縮砲連携",
   "titles": [
    "ブースト高圧縮砲",
    "ブースト状態",
@@ -6198,7 +6204,7 @@ WEAPONS_DATA.push({
    ]
   },
   {
-   "name": "最大火力：ブースト高圧縮砲連携",
+   "name": "高火力：ブースト高圧縮砲連携",
    "titles": [
     "ブースト高圧縮砲",
     "ブースト状態",
@@ -6525,7 +6531,7 @@ WEAPONS_DATA.push({
   "ブースト相殺見躱し射ち": "ブースト相殺身躱し射ち"
  },
  "sample": {
-  "name": "最大火力：剛鳳射連携",
+  "name": "高火力：剛鳳射連携",
   "titles": [
    "剛射",
    "剛連射",
@@ -6577,7 +6583,7 @@ WEAPONS_DATA.push({
    ]
   },
   {
-   "name": "最大火力：剛鳳射連携",
+   "name": "高火力：剛鳳射連携",
    "titles": [
     "剛射",
     "剛連射",
@@ -6611,7 +6617,6 @@ WEAPONS_DATA.push({
   }
  ]
 });
-
 
 var WEAPON_ORDER=["greatsword","longsword","swordshield","dualblades","hammer","huntinghorn",
   "lance","gunlance","switchaxe","chargeblade","insectglaive","lightbowgun","heavybowgun","bow"];
@@ -7342,7 +7347,7 @@ function sampleDefs(w){
   if(w.id==="gunlance") return [
     {name:"基本：竜杭ラピッド連携",ids:["e1","e3","d2","d6","d4"],
      memo:"砲撃→移動なぎ払い→竜杭突き→竜杭ラピッドバースト→装填斬り。"},
-    {name:"最大火力：零距離竜撃砲連携",ids:["e1","e3","d2","d6","d8"],
+    {name:"高火力：零距離竜撃砲連携",ids:["e1","e3","d2","d6","d8"],
      memo:"砲撃→移動なぎ払い→竜杭突き→竜杭ラピッドバースト→零距離竜撃砲。"}];
   return (w.samples||[w.sample]).filter(Boolean);
 }
@@ -8290,6 +8295,31 @@ importInput.addEventListener("change",function(){
 
 renderAllMy();
 save();
+})();
+</script>
+<script>
+(function(){
+  var STORE_KEY='mist_live_banner_dismissed_mhwa';
+  if(typeof fetch!=='function')return;
+  fetch('https://flat-cake-9635mist-live-check.mist12141208-ec9.workers.dev/')
+    .then(function(r){return r.json()})
+    .then(function(d){
+      if(!d)return;
+      var text,key;
+      if(d.live){text=d.message||'🔴 現在開発者がYouTubeでライブ配信中です！応援よろしくお願いいたします！';key='live:'+(d.videoId||'');}
+      else if(d.lastLiveDate){text=d.message||('📺 開発者の最新動画は'+d.lastLiveDate+'に公開されました！チャンネル登録をして待っててね！');key='last:'+d.lastLiveDate;}
+      else return;
+      try{if(localStorage.getItem(STORE_KEY)===key)return}catch(e){}
+      var bar=document.getElementById('liveBanner'),link=document.getElementById('liveBannerLink');
+      if(d.live){
+        link.classList.add('mist-marquee');
+        var track=document.createElement('span');track.className='mist-marquee-track';
+        for(var i=0;i<2;i++){var copy=document.createElement('span');copy.className='mist-marquee-copy';copy.textContent=text;track.appendChild(copy)}
+        link.appendChild(track);
+      }else{link.textContent=text}
+      link.href=d.url;bar.style.display='flex';
+      document.getElementById('liveBannerClose').onclick=function(){bar.style.display='none';try{localStorage.setItem(STORE_KEY,key)}catch(e){}};
+    }).catch(function(){});
 })();
 </script>
 </body>
